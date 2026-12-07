@@ -1,0 +1,285 @@
+{
+  "description": "Synthetic governance records for static tests only. No configured live triggers, credentials, or real permission.",
+  "records": [
+    {
+      "schema_version": "0.1.0",
+      "kind": "budget",
+      "data": {
+        "budget_ref": "fixture:bounded",
+        "max_duration_seconds": 1800,
+        "max_tokens": 10000,
+        "max_cost_micros": 1000000,
+        "currency": "USD",
+        "max_attempts": 3,
+        "max_concurrency": 1,
+        "max_depth": 3
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "kind": "policy",
+      "data": {
+        "policy_ref": "demo-sw/policy",
+        "project_id": "demo-sw",
+        "autonomy_level": "L0",
+        "role_ids": [
+          "software-development/qa-engineer",
+          "software-development/engineering-project-manager",
+          "software-development/software-engineer"
+        ],
+        "allowed": [
+          {
+            "action": "read",
+            "resource_ref": "fixture:demo-sw"
+          },
+          {
+            "action": "execute-isolated",
+            "resource_ref": "fixture:demo-sw"
+          },
+          {
+            "action": "write-isolated",
+            "resource_ref": "fixture:demo-sw"
+          }
+        ],
+        "denied": [
+          {
+            "action": "publish",
+            "resource_ref": "fixture:demo-sw"
+          }
+        ],
+        "approval_authority_refs": [
+          "fixture:owner"
+        ],
+        "budget_ref": "fixture:bounded",
+        "enabled": true
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "kind": "policy",
+      "data": {
+        "policy_ref": "demo-content/policy",
+        "project_id": "demo-content",
+        "autonomy_level": "L0",
+        "role_ids": [
+          "content-creation/content-strategist",
+          "content-creation/content-writer",
+          "content-creation/content-reviewer",
+          "content-creation/content-director"
+        ],
+        "allowed": [
+          {
+            "action": "read",
+            "resource_ref": "fixture:demo-content"
+          },
+          {
+            "action": "execute-isolated",
+            "resource_ref": "fixture:demo-content"
+          },
+          {
+            "action": "write-isolated",
+            "resource_ref": "fixture:demo-content"
+          }
+        ],
+        "denied": [
+          {
+            "action": "publish",
+            "resource_ref": "fixture:demo-content"
+          }
+        ],
+        "approval_authority_refs": [
+          "fixture:owner"
+        ],
+        "budget_ref": "fixture:bounded",
+        "enabled": true
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "kind": "policy",
+      "data": {
+        "policy_ref": "demo-cross/policy",
+        "project_id": "demo-cross",
+        "autonomy_level": "L0",
+        "role_ids": [
+          "core/squad-orchestrator",
+          "software-development/engineering-project-manager",
+          "content-creation/content-director"
+        ],
+        "allowed": [
+          {
+            "action": "read",
+            "resource_ref": "fixture:demo-cross"
+          },
+          {
+            "action": "execute-isolated",
+            "resource_ref": "fixture:demo-cross"
+          },
+          {
+            "action": "write-isolated",
+            "resource_ref": "fixture:demo-cross"
+          }
+        ],
+        "denied": [
+          {
+            "action": "publish",
+            "resource_ref": "fixture:demo-cross"
+          }
+        ],
+        "approval_authority_refs": [
+          "fixture:owner"
+        ],
+        "budget_ref": "fixture:bounded",
+        "enabled": true
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "kind": "trigger",
+      "data": {
+        "trigger_id": "demo-sw/schedule",
+        "project_id": "demo-sw",
+        "role_id": "software-development/qa-engineer",
+        "policy_ref": "demo-sw/policy",
+        "budget_ref": "fixture:bounded",
+        "enabled": false,
+        "type": "scheduled",
+        "source_ref": "fixture:clock",
+        "event_types": [],
+        "subject_ref": "fixture:demo-sw",
+        "schedule": {
+          "cron": "0 2 * * *",
+          "timezone": "Asia/Shanghai",
+          "misfire": "skip"
+        },
+        "condition_ref": null,
+        "cooldown_seconds": 60,
+        "dedup_window_seconds": 86400,
+        "max_event_age_seconds": 3600
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "kind": "trigger",
+      "data": {
+        "trigger_id": "demo-content/topic",
+        "project_id": "demo-content",
+        "role_id": "content-creation/content-strategist",
+        "policy_ref": "demo-content/policy",
+        "budget_ref": "fixture:bounded",
+        "enabled": false,
+        "type": "event-driven",
+        "source_ref": "fixture:feed",
+        "event_types": [
+          "topic.signal"
+        ],
+        "subject_ref": "fixture:demo-content",
+        "schedule": null,
+        "condition_ref": null,
+        "cooldown_seconds": 60,
+        "dedup_window_seconds": 86400,
+        "max_event_age_seconds": 3600
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "kind": "provider",
+      "data": {
+        "provider_id": "fixture:provider",
+        "version": "synthetic",
+        "environment_ref": "fixture:isolated",
+        "checked_at": "2026-12-07T10:00:00Z",
+        "capabilities": [
+          {
+            "capability": "agent-execution",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "permission-enforcement",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "scheduled-trigger",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "event-trigger",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "isolated-execution",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "durable-state",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "atomic-budget",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "stop-control",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "independent-verification",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "approval-enforcement",
+            "status": "unknown",
+            "evidence_refs": []
+          },
+          {
+            "capability": "idempotent-delivery",
+            "status": "unknown",
+            "evidence_refs": []
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "kind": "gate",
+      "data": {
+        "gate_id": "demo-sw/gate",
+        "project_id": "demo-sw",
+        "policy_ref": "demo-sw/policy",
+        "actions": [
+          "merge",
+          "deploy"
+        ],
+        "required_verifier_roles": [
+          "software-development/qa-engineer"
+        ],
+        "require_external_gate": true
+      }
+    },
+    {
+      "schema_version": "0.1.0",
+      "kind": "gate",
+      "data": {
+        "gate_id": "demo-content/gate",
+        "project_id": "demo-content",
+        "policy_ref": "demo-content/policy",
+        "actions": [
+          "publish"
+        ],
+        "required_verifier_roles": [
+          "content-creation/content-reviewer"
+        ],
+        "require_external_gate": true
+      }
+    }
+  ]
+}

@@ -175,8 +175,8 @@ prompt-squad/
 │   ├── prompts/                  # 已提供 squad-orchestrator.md
 │   ├── registry.json             # 已提供
 │   ├── protocols/                # 已提供 collaboration.md
-│   ├── schemas/                  # 已提供 collaboration.schema.json
-│   └── governance/
+│   ├── schemas/                  # 已提供 collaboration 与 governance Schema
+│   └── governance/               # 已提供四份治理规范
 ├── squads/
 │   ├── software-development/
 │   │   ├── README.md
@@ -186,7 +186,7 @@ prompt-squad/
 │       ├── README.md
 │       ├── lead/                 # 已提供 content-director.md
 │       └── prompts/
-├── tests/contracts/              # 已提供合成测试及校验程序
+├── tests/                        # 已提供 contracts 与 governance 合成测试
 ├── workflows/                    # 计划，验证后按需创建
 ├── triggers/                     # 计划，验证后按需创建
 └── adapters/                     # 计划，首选 orca/
@@ -246,6 +246,6 @@ Phase 6 对应可视化管理与开放生态；Phase 7 对应条件性基础设�
 
 ## 11. 后续实施
 
-两个小队负责人提示词已编写（[研发项目经理](../squads/software-development/lead/engineering-project-manager.md)、[内容制作总监](../squads/content-creation/lead/content-director.md)），[全局协调者](../core/prompts/squad-orchestrator.md)提示词也已提供；最小契约 0.1.0 草案及双领域和跨队合成测试已完成；下一步细化治理规范并进行低风险 Orca 实际能力验证，依据结果调整契约。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
+两个小队负责人提示词已编写（[研发项目经理](../squads/software-development/lead/engineering-project-manager.md)、[内容制作总监](../squads/content-creation/lead/content-director.md)），[全局协调者](../core/prompts/squad-orchestrator.md)提示词也已提供；最小契约 0.1.0 草案及双领域和跨队合成测试已完成；治理契约 0.1.0 草案及静态验证已完成（[触发](../core/governance/trigger-policy.md)、[权限](../core/governance/permission-policy.md)、[质量门禁](../core/governance/quality-gate.md)、[执行治理](../core/governance/execution-policy.md)、[Schema](../core/schemas/governance.schema.json)）。下一步进行低风险 Orca 实际能力验证，依据结果调整契约及确定适配范围。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
 
 [返回项目首页](../README.md)

@@ -116,7 +116,7 @@ Prompt Squad 是面向不同工作领域的专业 AI 团队定义与协作体系
 
 ## 8. 当前实施顺序
 
-进展：顶层设计基线、两个领域负责人及[全局协调者](../core/prompts/squad-orchestrator.md)提示词已完成；[最小协作契约](../core/protocols/collaboration.md) 0.1.0 草案及三个合成场景静态校验已完成；下一步细化主动触发、质量门禁、权限、预算及恢复规范，并开展 Orca 实际平台验证。真实协作尚未验证。
+进展：顶层设计基线、两个领域负责人及[全局协调者](../core/prompts/squad-orchestrator.md)提示词已完成；[最小协作契约](../core/protocols/collaboration.md) 0.1.0 草案及三个合成场景静态校验已完成；主动触发、质量门禁、权限、预算及恢复的[治理规范草案](../core/governance/execution-policy.md)与静态测试已完成；下一步开展 Orca 实际平台验证。真实协作尚未验证。
 
 1. 确定本需求与架构基线。
 2. 编写研发项目经理及内容制作总监提示词，确保各自小队可独立运行。

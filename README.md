@@ -10,7 +10,7 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 
 长期目标是让 AI 在明确的权限和质量边界内主动发现问题与机会，组织专业工作、独立验证、交付及反馈，让人专注于目标、关键决策和必要授权。优先复用已有 Agent 运行平台，不重复建设其基础执行能力。
 
-**版本基线：v1.1.0，main 包含第二阶段未发布更新。** 已提供两个专业小队、十份专业角色提示词、两份小队负责人提示词及一份全局协调者提示词，共十三份；正在推进 Phase 2 组织与协作标准化。已提供最小协作契约 0.1.0 草案、角色注册表及合成场景测试；完整治理契约、平台适配、自动调度与主动工作流尚未实现。
+**版本基线：v1.1.0，main 包含第二阶段未发布更新。** 已提供两个专业小队、十份专业角色提示词、两份小队负责人提示词及一份全局协调者提示词，共十三份；正在推进 Phase 2 组织与协作标准化。已提供最小协作契约 0.1.0 草案、角色注册表及合成场景测试；已提供治理契约 0.1.0 草案及静态测试；实际平台适配、权限实施、自动调度与主动工作流尚未实现。
 
 ## 全局协调者
 
@@ -98,6 +98,12 @@ Prompt Squad 提供团队定义、角色与协作规范；运行平台提供实�
 
 已通过三个合成场景、34 条业务记录及 21 个异常用例的静态检查。测试文件位于 [tests/contracts](tests/contracts/validate.py)；安装可选开发测试依赖后可复现验证。尚未进行真实 Agent 执行测试；结构校验不代表运行授权或质量门禁已实施。
 
+## 主动触发与运行治理
+
+治理契约 0.1.0 草案定义 [主动触发](core/governance/trigger-policy.md)、[权限与授权](core/governance/permission-policy.md)、[质量门禁](core/governance/quality-gate.md)、[执行、预算及恢复](core/governance/execution-policy.md) 及 [治理 JSON Schema](core/schemas/governance.schema.json)。平台能力声明按版本、环境与验证证据区分支持、部分支持、不支持和未知。
+
+已执行 [治理静态测试](tests/governance/validate.py)：9 条治理配置、旧契约 11 个任务的策略引用兼容性检查及 41 个异常拒绝用例通过。原有协作 Schema、角色及测试数据不变。静态测试不等同于权限实施或真实自动化运行；默认禁止未经授权的外部交付。
+
 ## 路线图
 
 以下为能力演进方向，不承诺固定发布日期或版本号。各阶段按实际验证结果推进，可并行开展低风险技术试验。
@@ -115,7 +121,8 @@ Prompt Squad 提供团队定义、角色与协作规范；运行平台提供实�
 - [x] 编写研发项目经理及内容制作总监提示词，明确领域内生命周期、主动任务接入及独立验收边界。
 - [x] 编写全局协调者提示词，明确跨小队路由及协作边界。
 - [x] 定义角色、任务、事件、交付结果及共享上下文的最小契约草案（0.1.0），完成机器结构与合成快照测试。
-- [ ] 定义主动触发、质量门禁、权限、预算及异常恢复规范。
+- [x] 定义主动触发、质量门禁、权限、预算及异常恢复规范草案，并完成治理静态测试。
+- [x] 确定平台扩展原则、能力声明草案及七阶段长期规划。
 - [x] 通过合成软件研发、内容创作及跨队场景进行契约静态走查与测试。
 - [ ] 通过真实多 Agent 任务验证组织边界及契约。
 - [ ] 并行开展 Orca 技术验证，记录实际能力与缺口。
@@ -169,13 +176,22 @@ prompt-squad/
 │   │   └── squad-orchestrator.md
 │   ├── protocols/
 │   │   └── collaboration.md
-│   └── schemas/
-│       └── collaboration.schema.json
+│   ├── schemas/
+│   │   ├── collaboration.schema.json
+│   │   └── governance.schema.json
+│   └── governance/
+│       ├── trigger-policy.md
+│       ├── permission-policy.md
+│       ├── quality-gate.md
+│       └── execution-policy.md
 ├── docs/
 │   ├── product-requirements.md
 │   └── architecture.md
 ├── tests/
-│   └── contracts/
+│   ├── contracts/
+│   │   ├── fixtures.json
+│   │   └── validate.py
+│   └── governance/
 │       ├── fixtures.json
 │       └── validate.py
 └── squads/
