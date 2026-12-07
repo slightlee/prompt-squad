@@ -3,12 +3,11 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-import re
 import subprocess
 import sys
 import uuid
 
-from core.runtime import read, write, record, require, role, validate, validate_root_task, check_action, validate_result
+from core.runtime import read, write, record, require, role, validate_root_task, check_action, validate_result
 
 QA = "software-development/qa-engineer"
 GOAL = "Analyze the supplied arithmetic sample and return the observed and expected values."
@@ -108,7 +107,8 @@ def make_spec(bundle, prompt, destination):
             + json.dumps(body, ensure_ascii=False) + "\n\n"
             + "Prompt Squad task:\n" + json.dumps(bundle["task"], ensure_ascii=False) + "\n\n"
             + "Professional role:\n" + prompt
-            + "\n\nPlacement: this machine (local), the user named it.\n")
+            + "\n\nFor this diagnostic the scope above overrides the general role workflow: do not perform actual tests or use tools beyond native completion reporting.\n"
+            + "Placement: this machine (local), the user named it.\n")
     with destination.open("x", encoding="utf-8") as f:
         f.write(spec)
 
@@ -118,7 +118,7 @@ def start(orca, run_dir, confirmed):
     run_dir = Path(run_dir).resolve(strict=True)
     bundle = read(run_dir / "bundle.json")
     t = validate_root_task(*(bundle[k] for k in ("task", "event", "context", "policy", "budget")))
-    entry, prompt, digest = role(t["owner_role_id"])
+    _, prompt, digest = role(t["owner_role_id"])
     require(t["owner_role_id"] == QA and t["goal"] == GOAL and digest == bundle["prompt_sha256"], "Invalid diagnostic role/task/prompt")
     workspace = Path(bundle["workspace"]).resolve(strict=True)
     resource = workspace.as_uri()

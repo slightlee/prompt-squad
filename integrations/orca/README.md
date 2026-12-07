@@ -14,8 +14,8 @@ The target interface is Orca 1.4.294 (the observed Windows version). The command
 
 Keep Orca running. Set these to your actual local paths; do not commit IDs or credentials.
 
-    $orca = "C:/Users/lmm_w/AppData/Local/Programs/orca/resources/bin/orca.exe"
-    $workspace = "C:/Users/lmm_w/orca/projects/test-demo1"
+    $orca = "$env:LOCALAPPDATA/Programs/orca/resources/bin/orca.exe"
+    $workspace = "$env:USERPROFILE/orca/projects/test-demo1"
     $run = Join-Path $env:TEMP ("prompt-squad-" + [guid]::NewGuid())
     .\.venv\Scripts\python.exe -m integrations.orca.cli --orca $orca doctor
     .\.venv\Scripts\python.exe -m integrations.orca.cli --orca $orca prepare --workspace $workspace --run-dir $run
