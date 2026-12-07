@@ -1,0 +1,196 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "registry",
+  "data": {
+    "roles": [
+      {
+        "role_id": "core/squad-orchestrator",
+        "display_name": "全局协调者",
+        "role_type": "global-orchestrator",
+        "squad_id": null,
+        "prompt_path": "core/prompts/squad-orchestrator.md",
+        "prompt_blob_sha": "425b00915973e93b4d4d1e87aa3a1ef9e46990b5963460e7c6d26dd845ea38dc",
+        "capabilities": [
+          "cross-squad-routing",
+          "coordination",
+          "delivery-review"
+        ]
+      },
+      {
+        "role_id": "software-development/engineering-project-manager",
+        "display_name": "研发项目经理",
+        "role_type": "domain-orchestrator",
+        "squad_id": "software-development",
+        "prompt_path": "squads/software-development/lead/engineering-project-manager.md",
+        "prompt_blob_sha": "0f84fc75a1f2b5883aade423d625518e8c704ac3c1f057cfb7bcf64b086a12f0",
+        "capabilities": [
+          "engineering-coordination",
+          "defect-triage",
+          "delivery-review"
+        ]
+      },
+      {
+        "role_id": "software-development/product-manager",
+        "display_name": "产品经理",
+        "role_type": "specialist",
+        "squad_id": "software-development",
+        "prompt_path": "squads/software-development/prompts/product-manager.md",
+        "prompt_blob_sha": "77032f3f67886b38613d476ab4d3a15f9d1466db78f4e5e38054973e1edfe89e",
+        "capabilities": [
+          "product-planning",
+          "requirements"
+        ]
+      },
+      {
+        "role_id": "software-development/software-architect",
+        "display_name": "软件架构师",
+        "role_type": "specialist",
+        "squad_id": "software-development",
+        "prompt_path": "squads/software-development/prompts/software-architect.md",
+        "prompt_blob_sha": "91968d53ab3701965d8c3ddc865ace6640fb4e97ddac11da81d18e5804f103be",
+        "capabilities": [
+          "architecture",
+          "technical-review"
+        ]
+      },
+      {
+        "role_id": "software-development/ui-ux-designer",
+        "display_name": "UI/UX 设计师",
+        "role_type": "specialist",
+        "squad_id": "software-development",
+        "prompt_path": "squads/software-development/prompts/ui-ux-designer.md",
+        "prompt_blob_sha": "775e85a26ccef6ed63c33957e8503a4f214bc1c1dbd3969360b2d35ddc44fa93",
+        "capabilities": [
+          "interface-design",
+          "experience-review"
+        ]
+      },
+      {
+        "role_id": "software-development/software-engineer",
+        "display_name": "开发工程师",
+        "role_type": "specialist",
+        "squad_id": "software-development",
+        "prompt_path": "squads/software-development/prompts/software-engineer.md",
+        "prompt_blob_sha": "4f097116870bc337b50d26a154ecf5c55d732723ea660c3c5de652524618e58c",
+        "capabilities": [
+          "implementation",
+          "defect-repair"
+        ]
+      },
+      {
+        "role_id": "software-development/qa-engineer",
+        "display_name": "测试工程师",
+        "role_type": "specialist",
+        "squad_id": "software-development",
+        "prompt_path": "squads/software-development/prompts/qa-engineer.md",
+        "prompt_blob_sha": "2f0b5cc8e780bb86321bc3ca37aeda73bfce053c7c4dd39617a26f8db90315df",
+        "capabilities": [
+          "defect-reproduction",
+          "independent-verification",
+          "regression-test"
+        ]
+      },
+      {
+        "role_id": "content-creation/content-director",
+        "display_name": "内容制作总监",
+        "role_type": "domain-orchestrator",
+        "squad_id": "content-creation",
+        "prompt_path": "squads/content-creation/lead/content-director.md",
+        "prompt_blob_sha": "811b0a9d76c553ab3bdaabb281463ceb28255570b415683c2cad7c6b82850e90",
+        "capabilities": [
+          "content-coordination",
+          "topic-triage",
+          "delivery-review"
+        ]
+      },
+      {
+        "role_id": "content-creation/content-strategist",
+        "display_name": "内容策划",
+        "role_type": "specialist",
+        "squad_id": "content-creation",
+        "prompt_path": "squads/content-creation/prompts/content-strategist.md",
+        "prompt_blob_sha": "1f32b6eb059002b6cf9ea2b265e7424e0259b369bc94441cb57385c44313ff88",
+        "capabilities": [
+          "topic-research",
+          "content-planning",
+          "feedback-analysis"
+        ]
+      },
+      {
+        "role_id": "content-creation/content-writer",
+        "display_name": "文案创作",
+        "role_type": "specialist",
+        "squad_id": "content-creation",
+        "prompt_path": "squads/content-creation/prompts/content-writer.md",
+        "prompt_blob_sha": "111eccf729d426344b216236db6752c6b6a4e167b08dd000085466197945f9a1",
+        "capabilities": [
+          "writing",
+          "script-writing"
+        ]
+      },
+      {
+        "role_id": "content-creation/visual-designer",
+        "display_name": "视觉设计",
+        "role_type": "specialist",
+        "squad_id": "content-creation",
+        "prompt_path": "squads/content-creation/prompts/visual-designer.md",
+        "prompt_blob_sha": "142a91226cc722b09b96f43d34d16f26b5a4d83d6eb337bf94ea0480e2e9aff1",
+        "capabilities": [
+          "visual-design",
+          "image-production"
+        ]
+      },
+      {
+        "role_id": "content-creation/video-producer",
+        "display_name": "视频制作",
+        "role_type": "specialist",
+        "squad_id": "content-creation",
+        "prompt_path": "squads/content-creation/prompts/video-producer.md",
+        "prompt_blob_sha": "d826ba0e98d6734af8444aa04e545139b92c12360b87b5d2fb843b144a34fef6",
+        "capabilities": [
+          "video-production",
+          "media-editing"
+        ]
+      },
+      {
+        "role_id": "content-creation/content-reviewer",
+        "display_name": "内容审核",
+        "role_type": "specialist",
+        "squad_id": "content-creation",
+        "prompt_path": "squads/content-creation/prompts/content-reviewer.md",
+        "prompt_blob_sha": "917f5380bb186dbc2a45e71305807b3a90e0603f5011ef0e18a86eeac3109ee4",
+        "capabilities": [
+          "fact-check",
+          "independent-verification",
+          "rights-review"
+        ]
+      }
+    ],
+    "squads": [
+      {
+        "squad_id": "software-development",
+        "display_name": "软件研发小队",
+        "lead_role_id": "software-development/engineering-project-manager",
+        "specialist_role_ids": [
+          "software-development/product-manager",
+          "software-development/software-architect",
+          "software-development/ui-ux-designer",
+          "software-development/software-engineer",
+          "software-development/qa-engineer"
+        ]
+      },
+      {
+        "squad_id": "content-creation",
+        "display_name": "内容创作小队",
+        "lead_role_id": "content-creation/content-director",
+        "specialist_role_ids": [
+          "content-creation/content-strategist",
+          "content-creation/content-writer",
+          "content-creation/visual-designer",
+          "content-creation/video-producer",
+          "content-creation/content-reviewer"
+        ]
+      }
+    ]
+  }
+}

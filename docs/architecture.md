@@ -49,7 +49,7 @@ flowchart TD
 
 全局协调者负责跨队目标、依赖、冲突、预算及整体交付，不绕过小队负责人重复指挥专业工作。单队事件直接路由到对应负责人；简单任务直接交给角色。小队负责人负责领域内完整周期、任务分解、依赖、风险、验证及成果汇总，不替代专业判断。测试和内容审核独立于执行结果自述。
 
-角色的用户可见岗位名称与系统类型分离：全局协调者为 global-orchestrator，小队负责人为 domain-orchestrator，专业角色为 specialist。类型为设计术语，下一阶段最小契约将确定正式枚举、稳定标识及能力描述，不等同于实际运行实例。
+角色的用户可见岗位名称与系统类型分离：全局协调者为 global-orchestrator，小队负责人为 domain-orchestrator，专业角色为 specialist。类型及稳定标识已纳入 [最小协作契约](../core/protocols/collaboration.md) 0.1.0 草案及 [角色注册表](../core/registry.json)，不等同于实际运行实例。
 
 专业角色可由人工、委派、定时、事件或反馈触发。主动发现者只在自身权限下读取、分析、提交候选任务，不因发现问题自动获得执行或发布权限。专业角色发现跨域问题时交负责人处理，而不是自行扩大范围。
 
@@ -64,7 +64,7 @@ flowchart TD
 
 ## 3. 最小契约设计方向
 
-以下字段是概念设计，不是已经发布的 JSON Schema 或可导入配置。Phase 2 根据试验确定正式格式及版本。
+以下表格保留顶层概念设计，用于追溯需求；具体字段、状态及约束以 [最小协作契约](../core/protocols/collaboration.md) 0.1.0 草案及 [JSON Schema](../core/schemas/collaboration.schema.json) 为准。当前已进行合成场景静态验证，正式兼容性仍待平台试验。
 
 | 对象 | 建议字段 |
 | --- | --- |
@@ -104,7 +104,7 @@ stateDiagram-v2
     Failed --> [*]
 ```
 
-取消和暂停适用于非终态；具体状态机在最小协议阶段定义。候选任务经过去重、相关性、时效和风险判断再进入队列。依赖满足、资源可用且权限允许后才执行。修正应产生新 attempt 和证据，不覆盖历史结果。
+取消和暂停的具体草案状态转换及例外见 [最小协作契约](../core/protocols/collaboration.md)；交付中须先核对外部副作用，实际运行状态机尚未实现。候选任务经过去重、相关性、时效和风险判断再进入队列。依赖满足、资源可用且权限允许后才执行。修正应产生新 attempt 和证据，不覆盖历史结果。
 
 执行失败、验收失败及交付失败分别记录。质量门禁验证对应的实际成果版本；成果变化应使相关验证失效并重新检查。交付之前核对最新版本、授权、分支保护及外部状态；不得将 API 请求成功直接等同于真实发布成功。
 
@@ -173,8 +173,9 @@ prompt-squad/
 │   └── architecture.md
 ├── core/                         # 部分已提供
 │   ├── prompts/                  # 已提供 squad-orchestrator.md
-│   ├── protocols/
-│   ├── schemas/
+│   ├── registry.json             # 已提供
+│   ├── protocols/                # 已提供 collaboration.md
+│   ├── schemas/                  # 已提供 collaboration.schema.json
 │   └── governance/
 ├── squads/
 │   ├── software-development/
@@ -185,12 +186,13 @@ prompt-squad/
 │       ├── README.md
 │       ├── lead/                 # 已提供 content-director.md
 │       └── prompts/
+├── tests/contracts/              # 已提供合成测试及校验程序
 ├── workflows/                    # 计划，验证后按需创建
 ├── triggers/                     # 计划，验证后按需创建
 └── adapters/                     # 计划，首选 orca/
 ```
 
-当前已新增 docs 文档、两个小队的 lead 提示词及 core/prompts/squad-orchestrator.md，不创建尚无内容的规划目录。领域负责人放在小队内部，全局协调者放在 core；既有专业提示词路径及内容保持不变。后续若平台适配证明无需单独目录，可根据实际结构调整，不预先引入 runtime。
+当前已新增 docs 文档、两个小队的 lead 提示词、全局协调者提示词、最小契约草案、注册表及合成测试，不创建尚无内容的规划目录。领域负责人放在小队内部，全局协调者放在 core；既有专业提示词路径及内容保持不变。后续若平台适配证明无需单独目录，可根据实际结构调整，不预先引入 runtime。
 
 ## 9. 风险及待决策项
 
@@ -204,10 +206,10 @@ prompt-squad/
 | 外部输入注入或权限扩张 | 最小权限、隔离执行、可信配置与不可信事件分离 |
 | 机器离线、服务故障及重复发布 | 验证持久状态、对账、幂等和停止机制，初期不启用自动生产发布 |
 
-待决策：具体平台及版本、真实凭据隔离能力、契约序列化形式、状态存储由谁负责、是否需要适配代码、初期试验环境和成本预算。这些由 POC 证据决定，不在顶层设计阶段锁定。
+待决策：具体平台及版本、真实凭据隔离能力、草案契约与实际平台的映射、状态存储由谁负责、是否需要适配代码、初期试验环境和成本预算。这些由 POC 证据决定，不在顶层设计阶段锁定。
 
 ## 10. 后续实施
 
-两个小队负责人提示词已编写（[研发项目经理](../squads/software-development/lead/engineering-project-manager.md)、[内容制作总监](../squads/content-creation/lead/content-director.md)），[全局协调者](../core/prompts/squad-orchestrator.md)提示词也已提供；下一步基于双领域实例确定最小契约及治理规范，可同步进行低风险 Orca 能力验证。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
+两个小队负责人提示词已编写（[研发项目经理](../squads/software-development/lead/engineering-project-manager.md)、[内容制作总监](../squads/content-creation/lead/content-director.md)），[全局协调者](../core/prompts/squad-orchestrator.md)提示词也已提供；最小契约 0.1.0 草案及双领域和跨队合成测试已完成；下一步细化治理规范并进行低风险 Orca 实际能力验证，依据结果调整契约。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
 
 [返回项目首页](../README.md)

@@ -1,0 +1,895 @@
+{
+  "description": "合成的契约测试数据，不是实际执行、人工交接模板或运行平台配置。",
+  "scenarios": [
+    {
+      "name": "software-defect",
+      "records": [
+        {
+          "schema_version": "0.1.0",
+          "kind": "event",
+          "data": {
+            "event_id": "demo-sw/event",
+            "project_id": "demo-sw",
+            "trigger": "event-driven",
+            "source_ref": "fixture:synthetic",
+            "event_type": "issue.opened",
+            "subject_ref": "fixture:subject",
+            "occurred_at": "2026-12-07T10:00:00Z",
+            "received_at": "2026-12-07T10:00:00Z",
+            "dedup_key": "demo-sw/dedup",
+            "payload_ref": null,
+            "root_task_id": null
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "context",
+          "data": {
+            "context_id": "demo-sw/ctx",
+            "project_id": "demo-sw",
+            "revision": 1,
+            "goal": "验证示例缺陷修复",
+            "constraints": [
+              "synthetic fixture only"
+            ],
+            "fact_artifact_ids": [],
+            "decision_ids": []
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-sw/root",
+            "project_id": "demo-sw",
+            "root_task_id": "demo-sw/root",
+            "parent_task_id": null,
+            "event_id": "demo-sw/event",
+            "context_id": "demo-sw/ctx",
+            "context_revision": 1,
+            "owner_role_id": "software-development/engineering-project-manager",
+            "squad_id": "software-development",
+            "goal": "维护缺陷",
+            "scope": [
+              "维护缺陷"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [],
+            "dependency_task_ids": [],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "running"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-sw/reproduce",
+            "project_id": "demo-sw",
+            "root_task_id": "demo-sw/root",
+            "parent_task_id": "demo-sw/root",
+            "event_id": "demo-sw/event",
+            "context_id": "demo-sw/ctx",
+            "context_revision": 1,
+            "owner_role_id": "software-development/qa-engineer",
+            "squad_id": "software-development",
+            "goal": "复现缺陷",
+            "scope": [
+              "复现缺陷"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [],
+            "dependency_task_ids": [],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "completed"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "artifact",
+          "data": {
+            "artifact_id": "demo-sw/repro-evidence",
+            "project_id": "demo-sw",
+            "producer_task_id": "demo-sw/reproduce",
+            "producer_attempt": 1,
+            "uri": "fixture:repro-evidence",
+            "version": "fixture-v1",
+            "media_type": "text/plain",
+            "access_scope": [
+              "software-development/qa-engineer",
+              "software-development/software-engineer",
+              "software-development/engineering-project-manager"
+            ],
+            "provenance_refs": [
+              "fixture:synthetic"
+            ]
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "result",
+          "data": {
+            "result_id": "demo-sw/reproduce-result",
+            "project_id": "demo-sw",
+            "task_id": "demo-sw/reproduce",
+            "attempt": 1,
+            "actor_id": "actor:software-development/qa-engineer",
+            "role_id": "software-development/qa-engineer",
+            "outcome": "succeeded",
+            "artifact_ids": [
+              "demo-sw/repro-evidence"
+            ],
+            "summary": "Synthetic execution record; not actual work",
+            "unverified": [],
+            "risk": [],
+            "finished_at": "2026-12-07T10:00:00Z"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-sw/repair",
+            "project_id": "demo-sw",
+            "root_task_id": "demo-sw/root",
+            "parent_task_id": "demo-sw/root",
+            "event_id": "demo-sw/event",
+            "context_id": "demo-sw/ctx",
+            "context_revision": 1,
+            "owner_role_id": "software-development/software-engineer",
+            "squad_id": "software-development",
+            "goal": "修复缺陷",
+            "scope": [
+              "修复缺陷"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [
+              "demo-sw/repro-evidence"
+            ],
+            "dependency_task_ids": [
+              "demo-sw/reproduce"
+            ],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "awaiting-approval"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "artifact",
+          "data": {
+            "artifact_id": "demo-sw/patch",
+            "project_id": "demo-sw",
+            "producer_task_id": "demo-sw/repair",
+            "producer_attempt": 1,
+            "uri": "fixture:patch",
+            "version": "fixture-v1",
+            "media_type": "text/plain",
+            "access_scope": [
+              "software-development/qa-engineer",
+              "software-development/software-engineer",
+              "software-development/engineering-project-manager"
+            ],
+            "provenance_refs": [
+              "fixture:synthetic"
+            ]
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "result",
+          "data": {
+            "result_id": "demo-sw/repair-result",
+            "project_id": "demo-sw",
+            "task_id": "demo-sw/repair",
+            "attempt": 1,
+            "actor_id": "actor:software-development/software-engineer",
+            "role_id": "software-development/software-engineer",
+            "outcome": "succeeded",
+            "artifact_ids": [
+              "demo-sw/patch"
+            ],
+            "summary": "Synthetic execution record; not actual work",
+            "unverified": [],
+            "risk": [],
+            "finished_at": "2026-12-07T10:00:00Z"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-sw/review",
+            "project_id": "demo-sw",
+            "root_task_id": "demo-sw/root",
+            "parent_task_id": "demo-sw/root",
+            "event_id": "demo-sw/event",
+            "context_id": "demo-sw/ctx",
+            "context_revision": 1,
+            "owner_role_id": "software-development/qa-engineer",
+            "squad_id": "software-development",
+            "goal": "独立回归",
+            "scope": [
+              "独立回归"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [
+              "demo-sw/patch"
+            ],
+            "dependency_task_ids": [
+              "demo-sw/reproduce"
+            ],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "completed"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "artifact",
+          "data": {
+            "artifact_id": "demo-sw/test-log",
+            "project_id": "demo-sw",
+            "producer_task_id": "demo-sw/review",
+            "producer_attempt": 1,
+            "uri": "fixture:test-log",
+            "version": "fixture-v1",
+            "media_type": "text/plain",
+            "access_scope": [
+              "software-development/qa-engineer",
+              "software-development/engineering-project-manager",
+              "software-development/software-engineer"
+            ],
+            "provenance_refs": [
+              "fixture:synthetic"
+            ]
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "result",
+          "data": {
+            "result_id": "demo-sw/review-result",
+            "project_id": "demo-sw",
+            "task_id": "demo-sw/review",
+            "attempt": 1,
+            "actor_id": "actor:software-development/qa-engineer",
+            "role_id": "software-development/qa-engineer",
+            "outcome": "succeeded",
+            "artifact_ids": [
+              "demo-sw/test-log"
+            ],
+            "summary": "Synthetic execution record; not actual work",
+            "unverified": [],
+            "risk": [],
+            "finished_at": "2026-12-07T10:00:00Z"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "verification",
+          "data": {
+            "verification_id": "demo-sw/repair-verify",
+            "project_id": "demo-sw",
+            "task_id": "demo-sw/repair",
+            "attempt": 1,
+            "verifier_role_id": "software-development/qa-engineer",
+            "verifier_actor_id": "actor:software-development/qa-engineer",
+            "artifact_ids": [
+              "demo-sw/patch"
+            ],
+            "checks": [
+              {
+                "check_id": "accept",
+                "outcome": "pass",
+                "evidence_artifact_ids": [
+                  "demo-sw/test-log"
+                ]
+              }
+            ],
+            "outcome": "pass",
+            "checked_at": "2026-12-07T10:00:00Z"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "decision",
+          "data": {
+            "decision_id": "demo-sw/merge-request",
+            "project_id": "demo-sw",
+            "task_id": "demo-sw/repair",
+            "attempt": 1,
+            "kind": "approval",
+            "action": "merge",
+            "artifact_ids": [
+              "demo-sw/patch"
+            ],
+            "basis_refs": [
+              "demo-sw/repair-verify"
+            ],
+            "authority_ref": "fixture:designated-reviewer",
+            "status": "proposed",
+            "expires_at": null,
+            "decided_at": "2026-12-07T10:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "content-topic",
+      "records": [
+        {
+          "schema_version": "0.1.0",
+          "kind": "event",
+          "data": {
+            "event_id": "demo-content/event",
+            "project_id": "demo-content",
+            "trigger": "scheduled",
+            "source_ref": "fixture:synthetic",
+            "event_type": "topic.signal",
+            "subject_ref": "fixture:subject",
+            "occurred_at": "2026-12-07T10:00:00Z",
+            "received_at": "2026-12-07T10:00:00Z",
+            "dedup_key": "demo-content/dedup",
+            "payload_ref": null,
+            "root_task_id": null
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "context",
+          "data": {
+            "context_id": "demo-content/ctx",
+            "project_id": "demo-content",
+            "revision": 1,
+            "goal": "准备影视选题草稿",
+            "constraints": [
+              "synthetic fixture only"
+            ],
+            "fact_artifact_ids": [],
+            "decision_ids": []
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-content/root",
+            "project_id": "demo-content",
+            "root_task_id": "demo-content/root",
+            "parent_task_id": null,
+            "event_id": "demo-content/event",
+            "context_id": "demo-content/ctx",
+            "context_revision": 1,
+            "owner_role_id": "content-creation/content-director",
+            "squad_id": "content-creation",
+            "goal": "筛选热点与准备草稿",
+            "scope": [
+              "筛选热点与准备草稿"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [],
+            "dependency_task_ids": [],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "running"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-content/research",
+            "project_id": "demo-content",
+            "root_task_id": "demo-content/root",
+            "parent_task_id": "demo-content/root",
+            "event_id": "demo-content/event",
+            "context_id": "demo-content/ctx",
+            "context_revision": 1,
+            "owner_role_id": "content-creation/content-strategist",
+            "squad_id": "content-creation",
+            "goal": "核验选题",
+            "scope": [
+              "核验选题"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [],
+            "dependency_task_ids": [],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "completed"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "artifact",
+          "data": {
+            "artifact_id": "demo-content/topic-brief",
+            "project_id": "demo-content",
+            "producer_task_id": "demo-content/research",
+            "producer_attempt": 1,
+            "uri": "fixture:topic-brief",
+            "version": "fixture-v1",
+            "media_type": "text/plain",
+            "access_scope": [
+              "content-creation/content-strategist",
+              "content-creation/content-writer",
+              "content-creation/content-director",
+              "content-creation/content-reviewer"
+            ],
+            "provenance_refs": [
+              "fixture:synthetic"
+            ]
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "result",
+          "data": {
+            "result_id": "demo-content/research-result",
+            "project_id": "demo-content",
+            "task_id": "demo-content/research",
+            "attempt": 1,
+            "actor_id": "actor:content-creation/content-strategist",
+            "role_id": "content-creation/content-strategist",
+            "outcome": "succeeded",
+            "artifact_ids": [
+              "demo-content/topic-brief"
+            ],
+            "summary": "Synthetic execution record; not actual work",
+            "unverified": [],
+            "risk": [],
+            "finished_at": "2026-12-07T10:00:00Z"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-content/draft",
+            "project_id": "demo-content",
+            "root_task_id": "demo-content/root",
+            "parent_task_id": "demo-content/root",
+            "event_id": "demo-content/event",
+            "context_id": "demo-content/ctx",
+            "context_revision": 1,
+            "owner_role_id": "content-creation/content-writer",
+            "squad_id": "content-creation",
+            "goal": "写稿",
+            "scope": [
+              "写稿"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [
+              "demo-content/topic-brief"
+            ],
+            "dependency_task_ids": [
+              "demo-content/research"
+            ],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "awaiting-approval"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "artifact",
+          "data": {
+            "artifact_id": "demo-content/draft-text",
+            "project_id": "demo-content",
+            "producer_task_id": "demo-content/draft",
+            "producer_attempt": 1,
+            "uri": "fixture:draft-text",
+            "version": "fixture-v1",
+            "media_type": "text/plain",
+            "access_scope": [
+              "content-creation/content-writer",
+              "content-creation/content-reviewer",
+              "content-creation/content-director"
+            ],
+            "provenance_refs": [
+              "fixture:synthetic"
+            ]
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "result",
+          "data": {
+            "result_id": "demo-content/draft-result",
+            "project_id": "demo-content",
+            "task_id": "demo-content/draft",
+            "attempt": 1,
+            "actor_id": "actor:content-creation/content-writer",
+            "role_id": "content-creation/content-writer",
+            "outcome": "succeeded",
+            "artifact_ids": [
+              "demo-content/draft-text"
+            ],
+            "summary": "Synthetic execution record; not actual work",
+            "unverified": [],
+            "risk": [],
+            "finished_at": "2026-12-07T10:00:00Z"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-content/review",
+            "project_id": "demo-content",
+            "root_task_id": "demo-content/root",
+            "parent_task_id": "demo-content/root",
+            "event_id": "demo-content/event",
+            "context_id": "demo-content/ctx",
+            "context_revision": 1,
+            "owner_role_id": "content-creation/content-reviewer",
+            "squad_id": "content-creation",
+            "goal": "独立审核",
+            "scope": [
+              "独立审核"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [
+              "demo-content/draft-text"
+            ],
+            "dependency_task_ids": [
+              "demo-content/research"
+            ],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "completed"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "artifact",
+          "data": {
+            "artifact_id": "demo-content/review-report",
+            "project_id": "demo-content",
+            "producer_task_id": "demo-content/review",
+            "producer_attempt": 1,
+            "uri": "fixture:review-report",
+            "version": "fixture-v1",
+            "media_type": "text/plain",
+            "access_scope": [
+              "content-creation/content-reviewer",
+              "content-creation/content-director",
+              "content-creation/content-writer"
+            ],
+            "provenance_refs": [
+              "fixture:synthetic"
+            ]
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "result",
+          "data": {
+            "result_id": "demo-content/review-result",
+            "project_id": "demo-content",
+            "task_id": "demo-content/review",
+            "attempt": 1,
+            "actor_id": "actor:content-creation/content-reviewer",
+            "role_id": "content-creation/content-reviewer",
+            "outcome": "succeeded",
+            "artifact_ids": [
+              "demo-content/review-report"
+            ],
+            "summary": "Synthetic execution record; not actual work",
+            "unverified": [],
+            "risk": [],
+            "finished_at": "2026-12-07T10:00:00Z"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "verification",
+          "data": {
+            "verification_id": "demo-content/draft-verify",
+            "project_id": "demo-content",
+            "task_id": "demo-content/draft",
+            "attempt": 1,
+            "verifier_role_id": "content-creation/content-reviewer",
+            "verifier_actor_id": "actor:content-creation/content-reviewer",
+            "artifact_ids": [
+              "demo-content/draft-text"
+            ],
+            "checks": [
+              {
+                "check_id": "accept",
+                "outcome": "pass",
+                "evidence_artifact_ids": [
+                  "demo-content/review-report"
+                ]
+              }
+            ],
+            "outcome": "pass",
+            "checked_at": "2026-12-07T10:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cross-squad",
+      "records": [
+        {
+          "schema_version": "0.1.0",
+          "kind": "event",
+          "data": {
+            "event_id": "demo-cross/event",
+            "project_id": "demo-cross",
+            "trigger": "manual",
+            "source_ref": "fixture:synthetic",
+            "event_type": "goal.requested",
+            "subject_ref": "fixture:subject",
+            "occurred_at": "2026-12-07T10:00:00Z",
+            "received_at": "2026-12-07T10:00:00Z",
+            "dedup_key": "demo-cross/dedup",
+            "payload_ref": null,
+            "root_task_id": null
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "context",
+          "data": {
+            "context_id": "demo-cross/ctx",
+            "project_id": "demo-cross",
+            "revision": 1,
+            "goal": "软件功能与内容推广联合交付",
+            "constraints": [
+              "synthetic fixture only",
+              "No external publication"
+            ],
+            "fact_artifact_ids": [],
+            "decision_ids": []
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-cross/root",
+            "project_id": "demo-cross",
+            "root_task_id": "demo-cross/root",
+            "parent_task_id": null,
+            "event_id": "demo-cross/event",
+            "context_id": "demo-cross/ctx",
+            "context_revision": 1,
+            "owner_role_id": "core/squad-orchestrator",
+            "squad_id": null,
+            "goal": "组织跨队交付",
+            "scope": [
+              "组织跨队交付"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [],
+            "dependency_task_ids": [],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "running"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-cross/engineering",
+            "project_id": "demo-cross",
+            "root_task_id": "demo-cross/root",
+            "parent_task_id": "demo-cross/root",
+            "event_id": "demo-cross/event",
+            "context_id": "demo-cross/ctx",
+            "context_revision": 1,
+            "owner_role_id": "software-development/engineering-project-manager",
+            "squad_id": "software-development",
+            "goal": "提供已核验产品资料",
+            "scope": [
+              "提供已核验产品资料"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [],
+            "dependency_task_ids": [],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "completed"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "artifact",
+          "data": {
+            "artifact_id": "demo-cross/product-facts",
+            "project_id": "demo-cross",
+            "producer_task_id": "demo-cross/engineering",
+            "producer_attempt": 1,
+            "uri": "fixture:product-facts",
+            "version": "fixture-v1",
+            "media_type": "text/plain",
+            "access_scope": [
+              "software-development/engineering-project-manager",
+              "content-creation/content-director",
+              "core/squad-orchestrator"
+            ],
+            "provenance_refs": [
+              "fixture:synthetic"
+            ]
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "result",
+          "data": {
+            "result_id": "demo-cross/engineering-result",
+            "project_id": "demo-cross",
+            "task_id": "demo-cross/engineering",
+            "attempt": 1,
+            "actor_id": "actor:software-development/engineering-project-manager",
+            "role_id": "software-development/engineering-project-manager",
+            "outcome": "succeeded",
+            "artifact_ids": [
+              "demo-cross/product-facts"
+            ],
+            "summary": "Synthetic execution record; not actual work",
+            "unverified": [],
+            "risk": [],
+            "finished_at": "2026-12-07T10:00:00Z"
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "kind": "task",
+          "data": {
+            "task_id": "demo-cross/content",
+            "project_id": "demo-cross",
+            "root_task_id": "demo-cross/root",
+            "parent_task_id": "demo-cross/root",
+            "event_id": "demo-cross/event",
+            "context_id": "demo-cross/ctx",
+            "context_revision": 1,
+            "owner_role_id": "content-creation/content-director",
+            "squad_id": "content-creation",
+            "goal": "基于真实产品资料创作",
+            "scope": [
+              "基于真实产品资料创作"
+            ],
+            "non_goals": [
+              "No external publication"
+            ],
+            "input_artifact_ids": [
+              "demo-cross/product-facts"
+            ],
+            "dependency_task_ids": [
+              "demo-cross/engineering"
+            ],
+            "acceptance": [
+              {
+                "check_id": "accept",
+                "criterion": "实际成果满足已确认要求"
+              }
+            ],
+            "policy_ref": "fixture:deny-external-write",
+            "budget_ref": "fixture:bounded",
+            "deadline_at": null,
+            "attempt": 1,
+            "revision": 1,
+            "status": "ready"
+          }
+        }
+      ]
+    }
+  ]
+}
