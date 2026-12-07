@@ -10,14 +10,14 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 
 长期目标是让 AI 在明确的权限和质量边界内承担更多专业工作、任务流转和验证，让人专注于目标、关键决策和必要授权。
 
-**当前阶段：v1.0.0 · 专业小队与角色标准化。** 目前提供软件研发小队的五份完整中文提示词。自动调度、共享上下文和执行引擎尚未实现。
+**当前阶段：v1.1.0 · 专业小队与角色标准化。** 目前提供软件研发和内容创作两个专业小队，共十份完整中文提示词。自动调度、共享上下文和执行引擎尚未实现。
 
 ## 专业小队
 
 | 小队 | 主要场景 | 状态 |
 | --- | --- | --- |
 | [软件研发（Software Development）](squads/software-development/README.md) | 产品规划、架构、设计、开发、测试 | 已提供五个角色 |
-| 内容创作（Content Creation） | 内容策划、文案、视觉设计、视频制作、内容审核 | 计划中 |
+| [内容创作（Content Creation）](squads/content-creation/README.md) | 内容策划、文案、视觉设计、视频制作、内容审核 | 已提供五个角色 |
 | 市场运营（Marketing） | 市场研究、品牌、增长与运营 | 未来探索 |
 | 数据分析（Data Analytics） | 数据处理、分析、可视化与业务洞察 | 未来探索 |
 
@@ -32,6 +32,16 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 | UI/UX 设计师 | 界面、交互、设计规范与体验评审 | [查看](squads/software-development/prompts/ui-ux-designer.md) |
 | 开发工程师 | 功能实现、排障、代码评审与工程交付 | [查看](squads/software-development/prompts/software-engineer.md) |
 | 测试工程师 | 独立测试、回归验证与发布评估 | [查看](squads/software-development/prompts/qa-engineer.md) |
+
+## 内容创作小队
+
+| 角色 | 主要职责 | 提示词 |
+| --- | --- | --- |
+| 内容策划 | 账号定位、受众研究、选题、内容规划与数据复盘 | [查看](squads/content-creation/prompts/content-strategist.md) |
+| 文案创作 | 文章、社交文案、口播稿、视频脚本及编辑 | [查看](squads/content-creation/prompts/content-writer.md) |
+| 视觉设计 | 封面、配图、信息图、AI 生图与视觉资产 | [查看](squads/content-creation/prompts/visual-designer.md) |
+| 视频制作 | 分镜、AI 视频生成、剪辑、字幕与成片交付 | [查看](squads/content-creation/prompts/video-producer.md) |
+| 内容审核 | 独立事实核验、内容质量、版权风险与发布评估 | [查看](squads/content-creation/prompts/content-reviewer.md) |
 
 ## 快速开始
 
@@ -64,7 +74,8 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 - [x] 提供软件研发小队的五份完整提示词。
 - [x] 明确角色职责、专业规范、决策边界和交付标准。
 - [ ] 收集真实使用反馈并验证角色规范的有效性。
-- [ ] 按需扩展内容创作小队，用于验证不同领域的角色需求。
+- [x] 提供内容创作小队的五份完整提示词，覆盖策划、写作、视觉、视频和独立审核。
+- [ ] 通过真实软件研发和内容创作任务验证角色行为与领域差异。
 
 ### Phase 2 · 通用角色协作标准化
 
@@ -96,14 +107,22 @@ prompt-squad/
 ├── LICENSE
 ├── CHANGELOG.md
 └── squads/
-    └── software-development/
+    ├── software-development/
+    │   ├── README.md
+    │   └── prompts/
+    │       ├── product-manager.md
+    │       ├── software-architect.md
+    │       ├── ui-ux-designer.md
+    │       ├── software-engineer.md
+    │       └── qa-engineer.md
+    └── content-creation/
         ├── README.md
         └── prompts/
-            ├── product-manager.md
-            ├── software-architect.md
-            ├── ui-ux-designer.md
-            ├── software-engineer.md
-            └── qa-engineer.md
+            ├── content-strategist.md
+            ├── content-writer.md
+            ├── visual-designer.md
+            ├── video-producer.md
+            └── content-reviewer.md
 ```
 
 暂不创建空目录、人工交接模板或尚未实现的自动化模块。
