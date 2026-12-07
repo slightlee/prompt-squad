@@ -3,7 +3,7 @@
 - 状态：Phase 2 设计基线，尚未实现
 - 日期：2026-12-07
 - 关联：[产品需求与发展规划](product-requirements.md)
-- 现有实现：v1.1.0 的两个小队及十份提示词
+- 现有文件：v1.1.0 的两个小队及十份专业提示词；第二阶段未发布更新已新增两个领域负责人提示词。运行能力仍未实现或验证。
 
 ## 1. 架构决策
 
@@ -177,18 +177,18 @@ prompt-squad/
 ├── squads/
 │   ├── software-development/
 │   │   ├── README.md
-│   │   ├── lead/                 # 计划：engineering-project-manager.md
+│   │   ├── lead/                 # 已提供 engineering-project-manager.md
 │   │   └── prompts/
 │   └── content-creation/
 │       ├── README.md
-│       ├── lead/                 # 计划：content-director.md
+│       ├── lead/                 # 已提供 content-director.md
 │       └── prompts/
 ├── workflows/                    # 计划，验证后按需创建
 ├── triggers/                     # 计划，验证后按需创建
 └── adapters/                     # 计划，首选 orca/
 ```
 
-本次只新增 docs 文档，不创建规划目录。领域负责人放在小队内部，全局协调者放在 core；既有专业提示词路径及内容保持不变。后续若平台适配证明无需单独目录，可根据实际结构调整，不预先引入 runtime。
+当前已新增 docs 文档及两个小队的 lead 提示词，不创建尚无内容的规划目录。领域负责人放在小队内部，全局协调者放在 core；既有专业提示词路径及内容保持不变。后续若平台适配证明无需单独目录，可根据实际结构调整，不预先引入 runtime。
 
 ## 9. 风险及待决策项
 
@@ -206,6 +206,6 @@ prompt-squad/
 
 ## 10. 后续实施
 
-先实现两个小队负责人的提示词，再实现全局协调者；同步进行低风险的 Orca 能力验证，之后基于双领域实例确定最小契约。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
+两个小队负责人提示词已编写（[研发项目经理](../squads/software-development/lead/engineering-project-manager.md)、[内容制作总监](../squads/content-creation/lead/content-director.md)），下一步实现全局协调者；可同步进行低风险 Orca 能力验证，之后基于双领域实例确定最小契约。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
 
 [返回项目首页](../README.md)

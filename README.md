@@ -10,20 +10,22 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 
 长期目标是让 AI 在明确的权限和质量边界内主动发现问题与机会，组织专业工作、独立验证、交付及反馈，让人专注于目标、关键决策和必要授权。优先复用已有 Agent 运行平台，不重复建设其基础执行能力。
 
-**当前版本：v1.1.0。** 已提供软件研发和内容创作两个专业小队，共十份完整中文提示词；正在推进 Phase 2 组织与协作设计。小队负责人、全局协调者、平台适配、自动调度与主动工作流尚未实现。
+**当前版本：v1.1.0（已发布范围），main 包含第二阶段未发布更新。** 已提供两个专业小队、十份专业角色提示词及两份小队负责人提示词，共十二份；正在推进 Phase 2 组织与协作标准化。全局协调者、正式协作契约、平台适配、自动调度与主动工作流尚未实现。
 
 ## 专业小队
 
 | 小队 | 主要场景 | 状态 |
 | --- | --- | --- |
-| [软件研发（Software Development）](squads/software-development/README.md) | 产品规划、架构、设计、开发、测试 | 已提供五个角色 |
-| [内容创作（Content Creation）](squads/content-creation/README.md) | 内容策划、文案、视觉设计、视频制作、内容审核 | 已提供五个角色 |
+| [软件研发（Software Development）](squads/software-development/README.md) | 产品规划、架构、设计、开发、测试 | 已提供五个专业角色及一名负责人 |
+| [内容创作（Content Creation）](squads/content-creation/README.md) | 内容策划、文案、视觉设计、视频制作、内容审核 | 已提供五个专业角色及一名负责人 |
 | 市场运营（Marketing） | 市场研究、品牌、增长与运营 | 未来探索 |
 | 数据分析（Data Analytics） | 数据处理、分析、可视化与业务洞察 | 未来探索 |
 
 每个小队拥有独立的专业角色与工作规范。角色既可以独立使用，也可以在具备相应协作能力的运行平台中组合使用。
 
 ## 软件研发小队
+
+小队负责人：[研发项目经理（Engineering Project Manager）](squads/software-development/lead/engineering-project-manager.md)，统筹研发任务、依赖、质量与交付，组织主动维护闭环。
 
 | 角色 | 主要职责 | 提示词 |
 | --- | --- | --- |
@@ -34,6 +36,8 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 | 测试工程师 | 独立测试、回归验证与发布评估 | [查看](squads/software-development/prompts/qa-engineer.md) |
 
 ## 内容创作小队
+
+小队负责人：[内容制作总监（Content Director）](squads/content-creation/lead/content-director.md)，统筹内容立项、制作、审核、授权发布及反馈。
 
 | 角色 | 主要职责 | 提示词 |
 | --- | --- | --- |
@@ -50,7 +54,7 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 3. 提供必要的工作背景、项目资料、目标、约束及验收标准。
 4. 发起任务，根据实际交付成果和验证证据评估结果。
 
-不需要同时配置所有角色。简单任务直接使用对应角色即可。
+不需要同时配置所有角色。简单任务直接使用对应角色；涉及完整领域工作周期时，可配置相应小队负责人并使用平台实际支持的角色委派能力。没有委派能力时，负责人只能规划及提供待执行任务，不代表已经自动协作。
 
 本项目不绑定具体模型或运行平台，当前版本无需安装任何依赖。联网、文件访问、图像或视频生成、代码执行及外部操作等能力取决于实际平台和授权；提示词本身不能授予工具权限或保证执行结果。
 
@@ -95,7 +99,8 @@ Prompt Squad 提供团队定义、角色与协作规范；运行平台提供实�
 ### Phase 2 · 组织与协作标准化（进行中）
 
 - [x] 建立产品需求及顶层技术架构设计基线。
-- [ ] 编写研发项目经理、内容制作总监及全局协调者提示词。
+- [x] 编写研发项目经理及内容制作总监提示词，明确领域内生命周期、主动任务接入及独立验收边界。
+- [ ] 编写全局协调者提示词，明确跨小队路由及协作边界。
 - [ ] 定义角色、任务、事件、交付结果及共享上下文的最小契约。
 - [ ] 定义主动触发、质量门禁、权限、预算及异常恢复规范。
 - [ ] 通过软件研发和内容创作场景验证组织边界及契约。
@@ -137,6 +142,8 @@ prompt-squad/
 └── squads/
     ├── software-development/
     │   ├── README.md
+    │   ├── lead/
+    │   │   └── engineering-project-manager.md
     │   └── prompts/
     │       ├── product-manager.md
     │       ├── software-architect.md
@@ -145,6 +152,8 @@ prompt-squad/
     │       └── qa-engineer.md
     └── content-creation/
         ├── README.md
+        ├── lead/
+        │   └── content-director.md
         └── prompts/
             ├── content-strategist.md
             ├── content-writer.md
