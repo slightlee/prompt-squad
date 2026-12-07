@@ -1,9 +1,9 @@
 # Prompt Squad 顶层技术架构
 
-- 状态：Phase 2 设计基线，尚未实现
+- 状态：Phase 2 设计基线，角色提示词已提供，运行能力尚未实现
 - 日期：2026-12-07
 - 关联：[产品需求与发展规划](product-requirements.md)
-- 现有文件：v1.1.0 的两个小队及十份专业提示词；第二阶段未发布更新已新增两个领域负责人提示词。运行能力仍未实现或验证。
+- 现有文件：v1.1.0 的两个小队及十份专业提示词；第二阶段未发布更新已新增两个领域负责人及一个全局协调者提示词，共十三份角色提示词。运行能力仍未实现或验证。
 
 ## 1. 架构决策
 
@@ -48,6 +48,8 @@ flowchart TD
 ### 2.1 分层职责
 
 全局协调者负责跨队目标、依赖、冲突、预算及整体交付，不绕过小队负责人重复指挥专业工作。单队事件直接路由到对应负责人；简单任务直接交给角色。小队负责人负责领域内完整周期、任务分解、依赖、风险、验证及成果汇总，不替代专业判断。测试和内容审核独立于执行结果自述。
+
+角色的用户可见岗位名称与系统类型分离：全局协调者为 global-orchestrator，小队负责人为 domain-orchestrator，专业角色为 specialist。类型为设计术语，下一阶段最小契约将确定正式枚举、稳定标识及能力描述，不等同于实际运行实例。
 
 专业角色可由人工、委派、定时、事件或反馈触发。主动发现者只在自身权限下读取、分析、提交候选任务，不因发现问题自动获得执行或发布权限。专业角色发现跨域问题时交负责人处理，而不是自行扩大范围。
 
@@ -169,8 +171,8 @@ prompt-squad/
 ├── docs/
 │   ├── product-requirements.md
 │   └── architecture.md
-├── core/                         # 计划
-│   ├── prompts/                  # squad-orchestrator.md
+├── core/                         # 部分已提供
+│   ├── prompts/                  # 已提供 squad-orchestrator.md
 │   ├── protocols/
 │   ├── schemas/
 │   └── governance/
@@ -188,7 +190,7 @@ prompt-squad/
 └── adapters/                     # 计划，首选 orca/
 ```
 
-当前已新增 docs 文档及两个小队的 lead 提示词，不创建尚无内容的规划目录。领域负责人放在小队内部，全局协调者放在 core；既有专业提示词路径及内容保持不变。后续若平台适配证明无需单独目录，可根据实际结构调整，不预先引入 runtime。
+当前已新增 docs 文档、两个小队的 lead 提示词及 core/prompts/squad-orchestrator.md，不创建尚无内容的规划目录。领域负责人放在小队内部，全局协调者放在 core；既有专业提示词路径及内容保持不变。后续若平台适配证明无需单独目录，可根据实际结构调整，不预先引入 runtime。
 
 ## 9. 风险及待决策项
 
@@ -206,6 +208,6 @@ prompt-squad/
 
 ## 10. 后续实施
 
-两个小队负责人提示词已编写（[研发项目经理](../squads/software-development/lead/engineering-project-manager.md)、[内容制作总监](../squads/content-creation/lead/content-director.md)），下一步实现全局协调者；可同步进行低风险 Orca 能力验证，之后基于双领域实例确定最小契约。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
+两个小队负责人提示词已编写（[研发项目经理](../squads/software-development/lead/engineering-project-manager.md)、[内容制作总监](../squads/content-creation/lead/content-director.md)），[全局协调者](../core/prompts/squad-orchestrator.md)提示词也已提供；下一步基于双领域实例确定最小契约及治理规范，可同步进行低风险 Orca 能力验证。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
 
 [返回项目首页](../README.md)
