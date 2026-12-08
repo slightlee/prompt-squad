@@ -1,9 +1,17 @@
 # Prompt Squad 顶层技术架构
 
-- 状态：Phase 2 设计基线，角色提示词已提供，运行能力尚未实现
-- 日期：2026-12-07
+- 状态：角色部署优先；运行架构为后续演进基线
+- 日期：2026-12-08
 - 关联：[产品需求与发展规划](product-requirements.md)
 - 现有文件：v1.1.0 的两个小队及十份专业提示词；第二阶段未发布更新已新增两个领域负责人及一个全局协调者提示词，共十三份角色提示词。运行能力仍未实现或验证。
+
+## 0. 当前实现边界：角色资产与平台部署
+
+当前只实现最小部署适配，不引入 Skill、MCP、Plugin 或独立运行时。core/registry.json 是唯一角色与小队清单，原有提示词为唯一内容来源。adapters/orca/deploy.py 读取注册表，读取原生 BOT 列表，生成计划及完整原始 SOUL.md，再由真实 BOT 会话通过公开 CLI 提出创建卡片。用户确认后配置角色并在原生界面组织群组。角色 ID 与平台 BOT ID 的显式绑定仅用于清单，不能视为已经安装。后续依据实际平台接口实现版本同步。
+
+原生创建提议不等于 BOT 创建，创建不等于完整提示词配置。群组写接口有原生客户端限制，不使用私有 RPC 或数据库写入；不改变用户授权、记忆和自动化。相关操作见 [部署指南](../adapters/orca/README.md)。
+
+以下运行编排、事件、预算和治理架构保留为长期方向，不构成当前部署预览的依赖。实际工作流应先验证最少角色、最短必要链路，并与原生方案进行成本和质量对照。
 
 ## 1. 架构决策
 
@@ -157,7 +165,7 @@ stateDiagram-v2
 | POC-06 | 权限与门禁 | 验证执行者不能绕过独立质量检查、未获授权不能发布或写入受保护资源 |
 | POC-07 | 双领域验证 | 软件缺陷闭环及内容选题/草稿闭环采用相同任务核心契约；领域工具与验收可替换 |
 
-优先 POC-01/02/03，再验证外部事件及故障、安全。任何真实写入、付费模型调用、持续运行或发布须在用户授权范围内进行。图像、视频、搜索和社交发布能力依赖额外工具，不能由 Orca 编排能力推断。
+优先 POC-01 的角色部署与群组配置，验收后再安排 POC-02/03、外部事件及故障、安全。任何真实写入、付费模型调用、持续运行或发布须在用户授权范围内进行。图像、视频、搜索和社交发布能力依赖额外工具，不能由 Orca 编排能力推断。
 
 通过试验后决定采用原生配置、轻量 CLI/适配脚本或必要补充模块。若关键能力不可用，先评估其他平台（例如 n8n 负责事件与外部 API，GitHub Actions 负责构建测试），不默认自行构建运行时。
 
@@ -189,7 +197,7 @@ prompt-squad/
 ├── tests/                        # 已提供 contracts 与 governance 合成测试
 ├── workflows/                    # 计划，验证后按需创建
 ├── triggers/                     # 计划，验证后按需创建
-└── adapters/                     # 计划，首选 orca/
+└── adapters/                     # 已新增 orca/ 部署预览
 ```
 
 当前已新增 docs 文档、两个小队的 lead 提示词、全局协调者提示词、最小契约草案、注册表及合成测试，不创建尚无内容的规划目录。领域负责人放在小队内部，全局协调者放在 core；既有专业提示词路径及内容保持不变。后续若平台适配证明无需单独目录，可根据实际结构调整，不预先引入 runtime。
@@ -246,6 +254,6 @@ Phase 6 对应可视化管理与开放生态；Phase 7 对应条件性基础设�
 
 ## 11. 后续实施
 
-两个小队负责人提示词已编写（[研发项目经理](../squads/software-development/lead/engineering-project-manager.md)、[内容制作总监](../squads/content-creation/lead/content-director.md)），[全局协调者](../core/prompts/squad-orchestrator.md)提示词也已提供；最小契约 0.1.0 草案及双领域和跨队合成测试已完成；治理契约 0.1.0 草案及静态验证已完成（[触发](../core/governance/trigger-policy.md)、[权限](../core/governance/permission-policy.md)、[质量门禁](../core/governance/quality-gate.md)、[执行治理](../core/governance/execution-policy.md)、[Schema](../core/schemas/governance.schema.json)）。下一步进行低风险 Orca 实际能力验证，依据结果调整契约及确定适配范围。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
+两个小队负责人提示词已编写（[研发项目经理](../squads/software-development/lead/engineering-project-manager.md)、[内容制作总监](../squads/content-creation/lead/content-director.md)），[全局协调者](../core/prompts/squad-orchestrator.md)提示词也已提供；最小契约 0.1.0 草案及双领域和跨队合成测试已完成；治理契约 0.1.0 草案及静态验证已完成（[触发](../core/governance/trigger-policy.md)、[权限](../core/governance/permission-policy.md)、[质量门禁](../core/governance/quality-gate.md)、[执行治理](../core/governance/execution-policy.md)、[Schema](../core/schemas/governance.schema.json)）。下一步进行 Orca 单角色及小队实际部署验证，再决定流程适配范围。角色提示词和平台执行策略分离，所有运行功能以实际验证记录为验收依据。
 
 [返回项目首页](../README.md)
