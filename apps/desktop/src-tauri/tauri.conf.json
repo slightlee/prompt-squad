@@ -1,0 +1,27 @@
+{
+  "productName": "Prompt Squad",
+  "version": "0.1.0",
+  "identifier": "com.slightlee.prompt-squad",
+  "build": {
+    "beforeDevCommand": "pnpm exec vite",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm exec tsc --noEmit && pnpm exec vite build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Prompt Squad",
+        "create": false,
+        "width": 960,
+        "height": 680,
+        "minWidth": 650,
+        "minHeight": 420
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self'"
+    }
+  }
+}

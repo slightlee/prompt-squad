@@ -1,0 +1,10 @@
+{
+  "name": "prompt-squad",
+  "private": true,
+  "packageManager": "pnpm@11.28.9",
+  "scripts": {
+    "dev": "pnpm --filter prompt-squad-desktop dev",
+    "build": "pnpm --filter prompt-squad-desktop build",
+    "test": "pnpm --filter prompt-squad-desktop test"
+  }
+}

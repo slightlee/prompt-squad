@@ -12,6 +12,17 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 
 **当前阶段：v1.1.0 · 专业小队与角色标准化。** 目前提供软件研发和内容创作两个专业小队，共十份完整中文提示词。自动调度、共享上下文和执行引擎尚未实现。
 
+## 启动桌面应用
+
+本地角色库在 `apps/desktop`。在仓库根目录执行：
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+仓库根目录只有三条命令。`pnpm dev` 打开桌面应用。`pnpm test` 做类型检查并运行 Rust 测试。`pnpm build` 生成当前系统的发布包；在 Windows 上安装包输出到 `apps/desktop/src-tauri/target/release/bundle/nsis/`。
+
 ## 专业小队
 
 | 小队 | 主要场景 | 状态 |
@@ -52,7 +63,7 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 
 不需要同时配置所有角色。简单任务直接使用对应角色即可。
 
-本项目不绑定具体模型或运行平台，当前版本无需安装任何依赖。联网、文件访问、图像或视频生成、代码执行及外部操作等能力取决于实际平台和授权；提示词本身不能授予工具权限或保证执行结果。
+提示词文件可以直接复制使用，不需要安装依赖。桌面应用需要先执行上面的安装和 `pnpm dev`。本项目不绑定具体模型或运行平台。联网、文件访问、图像或视频生成、代码执行及外部操作等能力取决于实际平台和授权；提示词本身不能授予工具权限或保证执行结果。
 
 ## 设计原则
 
@@ -103,6 +114,9 @@ Prompt Squad 以专业小队（Squad）为组织单位，将工作中的职责�
 
 ```text
 prompt-squad/
+├── apps/desktop/          # 本地桌面应用，仓库根目录执行 pnpm dev
+├── package.json
+├── pnpm-workspace.yaml
 ├── README.md
 ├── LICENSE
 ├── CHANGELOG.md

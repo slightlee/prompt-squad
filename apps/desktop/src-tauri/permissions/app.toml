@@ -1,0 +1,39 @@
+[[permission]]
+identifier = "allow-list-roles"
+description = "允许列出角色。"
+commands.allow = ["list_roles"]
+
+[[permission]]
+identifier = "allow-read-role"
+description = "允许读取角色。"
+commands.allow = ["read_role"]
+
+[[permission]]
+identifier = "allow-read-role-version"
+description = "允许读取角色版本。"
+commands.allow = ["read_role_version"]
+
+[[permission]]
+identifier = "allow-import-role"
+description = "允许导入角色。"
+commands.allow = ["import_role"]
+
+[[permission]]
+identifier = "allow-save-version"
+description = "允许保存角色版本。"
+commands.allow = ["save_version"]
+
+[[permission]]
+identifier = "allow-export-version"
+description = "允许导出版本。"
+commands.allow = ["export_version"]
+
+[[permission]]
+identifier = "allow-rename-role"
+description = "允许重命名角色。"
+commands.allow = ["rename_role"]
+
+[[permission]]
+identifier = "allow-delete-role"
+description = "允许删除角色。"
+commands.allow = ["delete_role"]

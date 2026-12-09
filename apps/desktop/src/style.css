@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #222a26;
+  background: white;
+  font: 14px system-ui,sans-serif;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0,1fr);
+  min-height: 100vh;
+}
+
+aside {
+  background: #f5f7f6;
+  border-right: 1px solid #dce2df;
+  padding: 18px;
+}
+
+h1 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+
+nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+button,select,.import,input.text {
+  border: 1px solid #c8d1cd;
+  border-radius: 5px;
+  background: white;
+  color: inherit;
+  padding: 7px 9px;
+  font: inherit;
+}
+
+input.text {
+  width: 16rem;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+nav button {
+  text-align: left;
+  background: transparent;
+  border-color: transparent;
+  overflow-wrap: anywhere;
+}
+
+nav [aria-current] {
+  background: #dfede6;
+}
+
+.import {
+  display: inline-block;
+  position: relative;
+}
+
+.import input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.import:focus-within {
+  outline: 2px solid #29664c;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primary {
+  background: #29664c;
+  color: white;
+  border-color: #29664c;
+}
+
+textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
+  resize: vertical;
+  border: 1px solid #c8d1cd;
+  border-radius: 5px;
+  padding: 12px;
+  color: inherit;
+  font: 14px/1.55 ui-monospace,monospace;
+}
+

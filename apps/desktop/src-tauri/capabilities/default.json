@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "主窗口只能调用本应用登记过的角色命令。文件对话框由 Rust 调用，不向页面开放。",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "allow-list-roles",
+    "allow-read-role",
+    "allow-read-role-version",
+    "allow-import-role",
+    "allow-save-version",
+    "allow-export-version",
+    "allow-rename-role",
+    "allow-delete-role"
+  ]
+}
